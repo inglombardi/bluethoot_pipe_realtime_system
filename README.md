@@ -12,6 +12,17 @@ The work was completed in February 2025 and serves as a demonstration of the aut
 Unless otherwise agreed upon in writing with the author, this project is provided for review and demonstration only, without warranty of any kind, and cannot be redistributed or commercialized without explicit permission.
 
 # © 2025 Nicola Lombardi. All rights reserved.
+**This project has been uploaded as a DEMO version. Please note the following limitations:
+
+No Compiler Optimizations: There are no compiler-side optimizations (e.g., within a MAKEFILE).
+
+No Command Line Interface: A command line interface is currently not implemented.
+
+No Platform Handler: There is no dedicated handler for both Windows and Linux environments.
+
+For information on a PLUS version, please contact me via LinkedIn.
+
+The software provided here is an emulation of a much more complex platform that features a data acquisition and a complete BUILD system.**
 
 ____________________________________
 Request to me to share this project.
