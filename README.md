@@ -593,37 +593,55 @@ Using Bash Programming you can use:
 cmd.exe /c start notepad.exe
 
 
-| Comando Linux | Effetto / Descrizione |
-| --- | --- |
-| `ifconfig` | Mostra le informazioni di configurazione delle interfacce di rete. |
-| `ip addr show` | Mostra tipo di interfaccia, protocolli, hardware, indirizzi IP, subnet mask e stato delle interfacce attive. |
-| `route` <br>
+# Comandi Linux per rete e processi
 
-<br>*(o `route -n`, `ip route show`)* | Visualizza la tabella di routing per capire dove vengono inviati i pacchetti di rete. |
-| `ping` | Verifica se un'altra macchina è raggiungibile in rete. |
-| `ping -c4 localhost` | Invia esattamente 4 pacchetti di test (`-c4`) verso l'indirizzo locale. |
-| `netstat` | Mostra le connessioni di rete attive e la tabella di routing. |
-| `netstat -i` | Mostra le statistiche relative al traffico di rete sulle interfacce. |
-| `netstat -r` | Mostra le informazioni di routing. |
-| `netstat -tln` | Mostra le porte **TCP** in **ascolto** (`-t` TCP, `-l` listening, `-n` numeric) con formato numerico. |
-| `ss` | Mostra le statistiche dei socket (alternativa moderna e più potente a `netstat`). |
-| `dig` | Esegue interrogazioni sui server DNS per risolvere indirizzi IP o nomi di dominio. |
-| `host` | Interroga il server DNS per ottenere l'associazione tra nome host e indirizzo IP. |
-| `ssh` | Si connette a un computer remoto per eseguire operazioni. Utilizza lo username corrente se non diversamente specificato. |
-| `grep 127.0.0.1 /etc/hosts` | Verifica che l'indirizzo IP di loopback `127.0.0.1` sia correttamente configurato nel file `/etc/hosts`. |
-| `netstat --help` | Mostra la guida e la documentazione di utilizzo del comando. |
-| `service network restart` | Arresta e riavvia i servizi di rete del sistema. |
+| Categoria | Comando / Sintassi | Effetto / Descrizione |
+|---|---|---|
+| Rete | `ifconfig` | Visualizza la configurazione delle interfacce di rete. **Nota:** su alcune distribuzioni moderne è sostituito da `ip`. |
+| Rete | `ip addr show` oppure `ip a` | Visualizza indirizzi IP, subnet mask, stato e altre informazioni delle interfacce di rete. |
+| Rete | `ip link` | Mostra lo stato delle interfacce di rete e del livello collegamento. |
+| Rete | `route` oppure `route -n` | Visualizza la tabella di routing. L'opzione `-n` mostra gli indirizzi numerici senza risolvere i nomi host. |
+| Rete | `ip route show` oppure `ip r` | Alternativa moderna per visualizzare la tabella di routing. |
+| Rete | `ping host_o_indirizzo` | Verifica se un host è raggiungibile e misura i tempi di risposta. |
+| Rete | `ping -c 4 localhost` | Invia **4 pacchetti** alla macchina locale e termina dopo la risposta a tutti i pacchetti. |
+| Rete | `ping -c 4 127.0.0.1` | Verifica il funzionamento della rete loopback locale. |
+| Rete | `netstat` | Visualizza connessioni attive, porte in uso e informazioni di routing. È considerato obsoleto su alcune distribuzioni moderne. |
+| Rete | `netstat -i` | Mostra le statistiche di trasmissione e ricezione delle interfacce di rete. |
+| Rete | `netstat -r` | Visualizza la tabella di routing. |
+| Rete | `netstat -tln` | Elenca le porte **TCP** in ascolto (`-t`) in formato numerico (`-n`) senza risolvere indirizzi e nomi (`-l`). |
+| Rete | `ss` | Visualizza i socket attivi. È l'alternativa moderna a `netstat`. |
+| Rete | `ss -tln` | Elenca le porte TCP in ascolto in formato numerico. |
+| DNS | `dig nome_dominio` | Interroga i server DNS per ottenere informazioni sulla risoluzione di un dominio. |
+| DNS | `dig nome_dominio @server_dns` | Interroga uno specifico server DNS. |
+| DNS | `host nome_host` | Cerca l'indirizzo IP associato a un nome host o viceversa. |
+| DNS | `nslookup nome_dominio` | Interroga il DNS usando un'utilità ampiamente disponibile sui sistemi Linux. |
+| DNS | `grep 127.0.0.1 /etc/hosts` | Verifica la presenza della configurazione loopback nel file `/etc/hosts`. |
+| Rete remota | `ssh nome_utente@nome_host` | Avvia una sessione remota protetta tramite SSH sul computer specificato. |
+| Rete remota | `ssh nome_host` | Usa lo stesso nome utente della sessione locale per connettersi al computer remoto. |
+| Rete remota | `ssh -p porta nome_utente@nome_host` | Si connette usando una porta SSH diversa da quella predefinita `22`. |
+| Procedura guidata | `netstat --help` | Visualizza le opzioni disponibili per `netstat`. |
+| Servizi | `service network restart` | Riavvia il servizio di rete su sistemi basati su SysVinit. |
+| Servizi | `systemctl restart NetworkManager` | Riavvia NetworkManager su molte distribuzioni moderne con systemd. |
+| Servizi | `systemctl restart networking` | Riavvia il servizio di rete su alcune distribuzioni Linux con systemd. |
+| Processi | `jobs` | Elenca i processi avviati dalla shell corrente e sospesi o in esecuzione in background. |
+| Processi | `jobs -l` | Visualizza i processi in background insieme ai relativi PID. |
+| Processi | `ping localhost >/dev/null 2>&1 &` | Avvia il comando `ping` in background; la sua uscita standard e gli errori vengono nascosti. |
+| Processi | `ps` | Elenca i processi associati alla shell corrente. |
+| Processi | `ps aux` | Elenca tutti i processi del sistema con utente, stato, PID e utilizzo delle risorse. |
+| Processi | `ps -eo pid,user,tty,time,%cpu,%mem,cmd` | Mostra una sintesi personalizzata dei processi con PID, utente, terminale, tempo CPU, utilizzo delle risorse e comando. |
+| Processi | `top` | Mostra in tempo reale i processi e l'utilizzo di CPU, memoria e altri dati. Premi `q` per uscire. |
+| Processi | `htop` | Alternativa interattiva e più leggibile a `top`, se installata. |
+| Processi | `sleep 30` | Sospende l'esecuzione per 30 secondi. Può essere utilizzato come processo in background. |
+| Processi | `kill PID` | Termina il processo corrispondente al PID specificato. |
+| Processi | `kill -9 PID` | Forza l'interruzione del processo corrispondente al PID specificato. |
+| Memoria | `free` | Visualizza memoria totale, usata, libera, disponibile e memoria swap. |
+| Memoria | `free -h` | Mostra i dati sulla memoria in un formato leggibile, ad esempio MiB o GiB. |
+| Log | `ls /var/log` | Elenca i file di log presenti nella directory di sistema `/var/log`. |
+| Log | `tail -f /var/log/nome_log` | Mostra in tempo reale le nuove righe aggiunte a un file di log. |
+| Log | `journalctl` | Visualizza i log gestiti da systemd. |
+| Log | `journalctl -xe` | Mostra i log recenti con priorità alta e dettagli aggiuntivi sugli errori. |
 
-
-**jobs**  |	verify running processes
-ping localhost > /dev/null &	Using ps -o pid,tty,time,%cpu,cmd the command shows information
-**top**	View the processes data structure with information such as PID, User, resource, %CPU, %MEM, timestamp, commands
-**sleep**	choose the PID of the process which you want to asleep
-**free**	command outputs statistics about
-ls /var/log	where to see logs
-
-
-
+> `PID` indica il **Process ID**, cioè l'identificatore numerico univoco assegnato a un processo dal sistema operativo.
 
 
 ### [9.1] C language pills...
