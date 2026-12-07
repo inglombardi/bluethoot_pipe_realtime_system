@@ -591,28 +591,28 @@ nicola@LAPTOP:~$ source nome_env/bin/activate
 
 Using Bash Programming you can use:
 cmd.exe /c start notepad.exe
-++++++++++++++++++++++++++++++++
-Linux CMD    |	Effects
-++++++++++++++++++++++++++++++++	
-**ifconfig**     |	Display network configuration information
-**ip addr show ** |	Both show the type of interface, protocols, hardware and IP addresses, network masks and various other information about each of the active interfaces on the system.
-**route ** |	To view a table that describes where network packages are sent. Other numeric version with "route -n" or "ip route show". 
-**ping**   |	determine if another machine is reachable
-**netstat**|  display information about network connections as well as display the routing table similar to the route command
-**netstat** -i  |	display statistics regarding network traffic
-**netstat** -r  |	routing information
-**netstat** -tln |	-t stands for TCP (recall this protocol from earlier in this chapter), -l stands for listening (which ports are listening) and -n stands for show numbers, not names.
-**ss**  |	show socket statistics and supports all the major packet and socket types. Meant to be a replacement for and to be similar in function to the netstat command, it also shows a lot more information and has more features.
-**dig**	  |  performs queries on the DNS server to determine if the information needed is available on the server ( resolve the IP address  )
-**host**  |	requires to DNS server to giv e back the IP from the <host, IP> association tuple
-**ssh**   |	"connect to another machine across the network, log in and then perform tasks on the remote machine.
 
-If you only provide a machine name or IP address to log into, the ssh command assumes you want to log in using the same username that you are currently logged in as."
-grep 127.0.0.1 /etc/hosts	Verify that the IP address 127.0.0.1 has an entry in the /etc/hosts file
-ping -c4 localhost	Send only 4 pkts
-netstat --help	how you can read documentation
-start_webserver	Use it followed by "ss" ti display network statistics
-service network restart	the networking for the system is stopped and then started back up.
+
+| Comando Linux | Effetto / Descrizione |
+| --- | --- |
+| `ifconfig` | Mostra le informazioni di configurazione delle interfacce di rete. |
+| `ip addr show` | Mostra tipo di interfaccia, protocolli, hardware, indirizzi IP, subnet mask e stato delle interfacce attive. |
+| `route` <br>
+
+<br>*(o `route -n`, `ip route show`)* | Visualizza la tabella di routing per capire dove vengono inviati i pacchetti di rete. |
+| `ping` | Verifica se un'altra macchina è raggiungibile in rete. |
+| `ping -c4 localhost` | Invia esattamente 4 pacchetti di test (`-c4`) verso l'indirizzo locale. |
+| `netstat` | Mostra le connessioni di rete attive e la tabella di routing. |
+| `netstat -i` | Mostra le statistiche relative al traffico di rete sulle interfacce. |
+| `netstat -r` | Mostra le informazioni di routing. |
+| `netstat -tln` | Mostra le porte **TCP** in **ascolto** (`-t` TCP, `-l` listening, `-n` numeric) con formato numerico. |
+| `ss` | Mostra le statistiche dei socket (alternativa moderna e più potente a `netstat`). |
+| `dig` | Esegue interrogazioni sui server DNS per risolvere indirizzi IP o nomi di dominio. |
+| `host` | Interroga il server DNS per ottenere l'associazione tra nome host e indirizzo IP. |
+| `ssh` | Si connette a un computer remoto per eseguire operazioni. Utilizza lo username corrente se non diversamente specificato. |
+| `grep 127.0.0.1 /etc/hosts` | Verifica che l'indirizzo IP di loopback `127.0.0.1` sia correttamente configurato nel file `/etc/hosts`. |
+| `netstat --help` | Mostra la guida e la documentazione di utilizzo del comando. |
+| `service network restart` | Arresta e riavvia i servizi di rete del sistema. |
 
 
 **jobs**  |	verify running processes
