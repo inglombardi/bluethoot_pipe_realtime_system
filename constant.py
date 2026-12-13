@@ -87,15 +87,18 @@ EXPECTED_CSV = "expected_output.csv"
 ####################################
 # Header variables
 ####################################
-
+prompt = 'BASH >> '
+intro = 'Welcome to ProjectCLI. Type "help" or "?" for available commands.'
 new_plot_test_number = "###############################################################################\n"
 header = """
 				#####################################\n
 					Test	Number	{0}	Preview
 			    #####################################\n"""
 clock_string = f"[{datetime.datetime.now()}]"
+time_window_ms = 10
 sep = "#################################################################################################"
 
 dataframe_plot = (" ###########################################################\n"
                   "                     [DataFrame plotting ... ]"
                   " ###########################################################\n")
+cli_hello_world = "Welcome to the interactive Contact Manager. Type 'help' or '?' for commands."

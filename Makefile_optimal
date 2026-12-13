@@ -1,0 +1,33 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -O2
+LDFLAGS = -lm
+TARGET = aoa_to_1d
+
+# Define files
+SRC = $(TARGET).c
+OBJ = $(SRC:.c=.o) # aoa_to_1d.o
+
+# Default target: Builds the program
+.PHONY: all
+all: $(TARGET)
+
+# RULE 1: LINKING - Creates the executable (the target)
+# Depends on the object files (.o)
+$(TARGET): $(OBJ)
+	$(CC) $(OBJ) -o $@ $(LDFLAGS)
+
+# RULE 2: INCREMENTAL COMPILATION - Creates the object files (.o)
+# Uses the -c flag to only create object files.
+# This is the key to efficiency.
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Target for running tests
+.PHONY: test
+test: $(TARGET)
+	python3 test_pipe.py
+
+# Target for cleaning the project
+.PHONY: clean
+clean:
+	rm -f $(TARGET) $(OBJ)

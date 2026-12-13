@@ -12,6 +12,13 @@
  |Professional	Profile
  |		it.linkedin.com/in/nicola-lombardi-09046b205
 
+
+____ Hints ______
+
+Launch Ubuntu shell:
+cd /mnt/c/Users/39348/PycharmProjects/AAA_Tool_development_workspace/Tool_Development/Routing
+
+
  The CALLER CODE
 
 The Test Plan tests each single phase of the workflow:
@@ -178,7 +185,7 @@ def test_processes_start():
     """
     compile_aoa()
     proc = subprocess.Popen(["python3", "pipeline.py"])
-    time.sleep(2)
+    time.sleep(200)
 
     ps_output = subprocess.check_output(["ps", "aux"]).decode()
     assert "aoa_to_1d" in ps_output, "aoa_to_1d.c does not work"

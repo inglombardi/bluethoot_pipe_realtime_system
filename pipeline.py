@@ -62,6 +62,32 @@ Shut down all files and processes.
 Delete named pipes.
 
 """
+
+
+
+"""
+__________________________________
+Documentation about ps in Windows
+__________________________________
+
+2025-11-20 14:32:19,255 - INFO - [TEST] aoa_to_1d compiled correctly.
+Traceback (most recent call last):
+  File "....\PycharmProjects\AAA_Tool_development_workspace\Tool_Development\Routing\test_pipe.py", line 262, in <module>
+    test_processes_start()
+  File ".....PycharmProjects\AAA_Tool_development_workspace\Tool_Development\Routing\test_pipe.py", line 183, in test_processes_start
+    ps_output = subprocess.check_output(["ps", "aux"]).decode()
+......
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+
+
+
+The AssertionError: aoa_to_1d.c doesn't work error is a false positive in the test caused by premature use of aoa_proc.wait(),
+which terminates the process before the test can verify its existence. Remove the call to .wait() in pipeline.py (and, if necessary,
+the one for filter_proc).
+
+
+"""
 import pandas as pd
 import os
 import subprocess # to use the ubuntu cmd python3 bla_bla.py
@@ -179,6 +205,19 @@ def pipeline_called():
 
     aoa_to_1d : Preprocessing step 1
     :return: NONE
+
+    --- insights ---
+
+    The error:
+
+            OSError: [WinError 193] %1 is not a valid Win32 application
+
+            File pipeline.py, line 229, in pipeline_called aoa_proc = subprocess.Popen(["./aoa_to_1d", PIPE_INPUT, PIPE_AOA, h_anchor])
+
+            This error is crucial and indicates that the pipeline.py script was started by the Windows Python interpreter
+            (C:\....\PycharmProjects\python-3.11.0-amd64\Scripts\python.exe), but the child process it is attempting
+            to run (./aoa_to_1d) was compiled for Linux/WSL.
+
     """
     logging.info("[START THE PREPROCESSING]...")
 

@@ -1,16 +1,16 @@
-/*
+/* Main function of the C program. 
 
- =================================================================
+  ======================================================================================
  |	Author	of	the	Project	-	Engineer	Nicola	Lombardi	|
- =================================================================
+  ======================================================================================
  |	MSc.	in	Telecommunications	and	Internet	of	Things	|
- |	Telecommunications Engineering    	|	SW HW	ENGINEER	|
-
+ |	Telecommunications Engineering    	|	SW HW	ENGINEER	        |
+  ======================================================================================
  |Professional	Profile
  |		it.linkedin.com/in/nicola-lombardi-09046b205
 
-
 */
+
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -47,14 +47,19 @@ int main(int argc, char *argv[]) {
         unsigned long long timestamp;
         char tag_id[17];
         double angle, h_tag, x;
-        
+        // llu -> unsigned long long integer
+        //  lf -> double-precision floating-point
         if (sscanf(line, "%llu,%16[^,],%lf,%lf", &timestamp, tag_id, &angle, &h_tag) != 4) {
             fprintf(stderr, "Error parsing line: %s", line);
-            continue;
+            continue; // point of exit for the while loop
         }
 
         double alpha_rad = angle * M_PI / 180.0;
         x = (h_anchor - h_tag) * tan(alpha_rad);
+
+	// Note that the record timestamp, tag_id, angle, h_tag
+	// is replaced by:  [h_anchor is FIXED by the physical system Bluethoot]
+	// timestamp, tag_id, angle, (h_anchor - h_tag) * tan(alpha_rad)
 
         fprintf(output_fp, "%llu,%s,%.2f\n", timestamp, tag_id, x);
         fflush(output_fp);
