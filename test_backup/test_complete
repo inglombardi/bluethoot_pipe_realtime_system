@@ -1,0 +1,74 @@
+C:\Users\....\python-3.11.0-amd64\Scripts\python.exe 
+C:\Users\.....\Tool_Development\Routing\main.py
+
+======================================================================================
+| REAL TIME BLE TRACKER SYSTEM CLI - Version 1.0                                      |
+| Copyright (c) 2025-12-01 17:54:56.117689     Nicola Lombardi. All Rights Reserved.  |
+| nicola.lombardi@enginium.eu - Dr. Ing. Nicola Lombardi                              |
+| Senior Python Developer & RD Test and Quality Engineer                              |
+| IoT & Telco Specialist | Cost Saving project Coordinator                            |
+======================================================================================
+
+Welcome to ProjectCLI. Type "help" or "?" for available commands.
+
+BASH >> help
+
+Documented commands (type help <topic>):
+========================================
+cleanup  help    run_all_sh_linux    run_make_automation  run_prj_scanning
+compile  manual  run_all_sh_windows  run_median_filter    run_test_pipe
+exit     quit    run_aoa_to_1d       run_pipeline         run_tests
+
+BASH >> run_all_sh_windows
+2025-12-01 17:55:11,553 - INFO - Executing run_all.sh...
+2025-12-01 17:55:11,553 - INFO - Attempting to execute via WSL...
+
+ =====| (C) Author	of	the	Project	-Engineer Nicola	Lombardi|=====
+
+ Compiling aoa_to_1d.c...
+
+[>yes<] Compilation completed.
+
+ START the test suite…
+
+2025-12-01 17:55:22,220 - INFO - [TEST] aoa_to_1d compiled correctly.
+
+/mnt/c/Users/……./Routing/pipeline.py:68: SyntaxWarning: invalid escape sequence '\P'
+  """
+/mnt/c/Users/…./…./Routing/pipeline.py:197: SyntaxWarning: invalid escape sequence '\.'
+  """
+2025-12-01 17:55:25,188 - INFO - [START THE PREPROCESSING]...
+2025-12-01 17:55:25,212 - INFO - Compilation MIN GW with gcc command in WSL ...
+2025-12-01 17:55:28,347 - INFO - Compilation SUCCESSFUL
+2025-12-01 17:55:29,289 - INFO - PREPROCESSING PHASE 1 (USE BASH PROGRAMMING SYNTAX)...
+2025-12-01 17:55:29,827 - INFO - PREPROCESSING PHASE 2 (USE THE LINUX CMD WITH PYTHON 3.12)...
+
+
+Input DataFrame:
+
+
+       timestamp            tag_id  angle  tag_height
+0  1733062840000  4baf351178aa9b0e    -30         1.2
+1  1733062840100  4baf351178aa9b0e    -28         1.2
+2  1733062840200  4baf351178aa9b0e    -39         1.2
+3  1733062840300  4baf351178aa9b0e    -27         1.2
+4  1733062840400  4baf351178aa9b0e     -4         1.2
+
+				#####################################
+
+					Test	Number	1	Preview
+			    	#####################################
+
+
+Filtered DataFrame:
+       timestamp            tag_id  angle  tag_height
+0  1733062840000  4baf351178aa9b0e  -30.0         1.2
+1  1733062840100  4baf351178aa9b0e  -29.0         1.2
+2  1733062840200  4baf351178aa9b0e  -30.0         1.2
+3  1733062840300  4baf351178aa9b0e  -29.0         1.2
+4  1733062840400  4baf351178aa9b0e  -28.0         1.2
+#################################################################################################
+ Check of the Length:
+ Input csv DF: 42
+ Output csv DF: 42
+2025-12-01 17:55:32,070 - INFO - [FINISH THE PREPROCESSING]...Processing COMPLETED
